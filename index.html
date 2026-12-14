@@ -39,7 +39,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #app,#stats .in{padding-top:calc(var(--sat) + 8px)}
 #app{padding-bottom:calc(var(--sab)*.5 + 8px)}
 
-header{display:flex;align-items:center;justify-content:space-between;padding:10px 0 8px;flex:none}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 0 12px;flex:none}
 .brand{font-family:var(--dot);font-weight:800;font-size:15px;letter-spacing:.12em;display:flex;align-items:center;gap:8px}
 .brand i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
 .iconbtn{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;position:relative;flex:none}
@@ -47,7 +47,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:10p
 .iconbtn .badge{position:absolute;top:1px;right:1px;width:8px;height:8px;border-radius:50%;background:var(--accent);display:none}
 .iconbtn.warn .badge{display:block}
 
-.tabs{position:relative;display:flex;margin:4px 0 16px;padding:0;border:2px solid var(--text);border-radius:999px;overflow:hidden;flex:none}
+.tabs{position:relative;display:flex;margin:4px 0 20px;padding:0;border:2px solid var(--text);border-radius:999px;overflow:hidden;flex:none}
 .tabs .thumb{position:absolute;top:0;bottom:0;left:0;width:50%;border-radius:999px;background:var(--text);transition:transform .32s cubic-bezier(.3,.7,.2,1)}
 .tabs[data-m=year] .thumb{transform:translateX(100%)}
 .tab{position:relative;z-index:1;flex:1;padding:6px 0;border:0;border-radius:999px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);transition:color .25s}
@@ -66,7 +66,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:10p
 .dow{margin-bottom:6px}
 .dow span{text-align:center;font-size:10px;letter-spacing:.14em;color:var(--dim)}
 /* altezza fissa per 6 righe: il resto della pagina non si sposta mai tra un mese e l'altro */
-.grid{height:clamp(232px,39dvh,320px);grid-template-rows:repeat(6,minmax(0,1fr))}
+.grid{height:clamp(214px,calc(100dvh - 440px),352px);grid-template-rows:repeat(6,minmax(0,1fr))}
 .cell{border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;position:relative;color:var(--text);transition:transform .08s;min-height:0}
 .cell:active{transform:scale(.94)}
 .cell.empty{border:0;pointer-events:none}
@@ -93,10 +93,11 @@ button.lrow:active{transform:scale(.97)}
 .lrow.m .ct{font-family:var(--num);font-weight:400;font-size:27px;line-height:1;letter-spacing:-.03em}
 .lrow.m.dim{background:transparent;border-color:var(--line);color:var(--text)}
 .total{display:flex;justify-content:space-between;align-items:baseline;padding:14px 2px 0}
-.total:not(.cp){margin-bottom:14px}
+.total:not(.cp){margin-bottom:8px}
+.total:not(.cp) span{font-weight:700;color:#9a9a9a}
 #view:not(.scroll){display:flex;flex-direction:column}
 #view:not(.scroll) .total:not(.cp){margin-top:auto}
-#view:not(.scroll) .legend:not(.cp){margin-top:auto;margin-bottom:4px}
+#view:not(.scroll) .legend:not(.cp){margin-top:0;margin-bottom:10px}
 #view:not(.scroll) .dow,#view:not(.scroll) .grid,#view:not(.scroll) .total{flex:none}
 .total span{font-size:10px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
 .total b{font-family:var(--num);font-weight:400;font-size:30px;line-height:1;letter-spacing:-.03em}
@@ -459,7 +460,7 @@ function monthHTML(){
   const {c,tot}=counts(`${y}-${pad(m+1)}-`);
   return `<div class="dow">${GIORNI.map(g=>`<span>${g[0]}</span>`).join('')}</div>
   <div class="grid" id="grid">${cells}</div>
-  ${legendHTML(c,tot,'Allenamenti nel mese')}`;
+  ${legendHTML(c,tot,'Allenamenti')}`;
 }
 
 function yearHTML(){
