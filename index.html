@@ -47,11 +47,13 @@ header{display:flex;align-items:center;justify-content:space-between;padding:10p
 .iconbtn .badge{position:absolute;top:1px;right:1px;width:8px;height:8px;border-radius:50%;background:var(--accent);display:none}
 .iconbtn.warn .badge{display:block}
 
-.tabs{display:flex;gap:6px;margin:4px 0 12px;flex:none}
-.tab{flex:1;padding:8px 0;border:1px solid var(--line);border-radius:999px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-.tab.on{background:var(--text);color:#000;border-color:var(--text)}
+.tabs{position:relative;display:flex;margin:4px 0 16px;padding:0;border:2px solid var(--text);border-radius:999px;overflow:hidden;flex:none}
+.tabs .thumb{position:absolute;top:0;bottom:0;left:0;width:50%;border-radius:999px;background:var(--text);transition:transform .32s cubic-bezier(.3,.7,.2,1)}
+.tabs[data-m=year] .thumb{transform:translateX(100%)}
+.tab{position:relative;z-index:1;flex:1;padding:6px 0;border:0;border-radius:999px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);transition:color .25s}
+.tab.on{color:#000}
 
-.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex:none}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;min-height:38px;flex:none}
 .nav .title{display:flex;align-items:baseline;gap:10px;font-family:var(--dot);font-weight:800;font-size:26px;letter-spacing:.04em;text-transform:uppercase;line-height:1;white-space:nowrap}
 .nav .title small{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.2em;color:var(--dim)}
 .nav .arrows{display:flex;gap:8px}
@@ -86,13 +88,14 @@ button.lrow:active{transform:scale(.97)}
 .lrow .sub{display:flex;align-items:center;justify-content:space-between;margin-top:5px}
 .lrow em{display:block;font-style:normal;color:var(--dim);font-size:9.5px;letter-spacing:.04em;white-space:nowrap}
 .lrow .go{width:12px;height:12px;stroke:var(--dim);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.lrow.m{display:flex;justify-content:space-between;align-items:flex-end;min-height:68px;padding:11px 13px;border:1px solid transparent;border-radius:14px;background:var(--c);color:#fff;transition:background .25s,border-color .25s}
-.lrow.m .nm{align-self:flex-start;font-size:11.5px;letter-spacing:.02em;white-space:nowrap}
-.lrow.m .ct{font-family:var(--dot);font-weight:400;font-size:24px;line-height:1}
+.lrow.m{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:56px;padding:8px 13px;border:1px solid transparent;border-radius:14px;background:var(--c);color:#fff;transition:background .25s,border-color .25s}
+.lrow.m .nm{font-size:11.5px;letter-spacing:.02em;line-height:1.25;text-align:left}
+.lrow.m .ct{font-family:var(--num);font-weight:400;font-size:22px;line-height:1;letter-spacing:-.03em}
 .lrow.m.dim{background:transparent;border-color:var(--line);color:var(--text)}
 .total{display:flex;justify-content:space-between;align-items:baseline;padding:14px 2px 0}
+.total:not(.cp){margin-bottom:12px}
 .total span{font-size:10px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
-.total b{font-family:var(--dot);font-weight:800;font-size:34px;line-height:1}
+.total b{font-family:var(--num);font-weight:400;font-size:30px;line-height:1;letter-spacing:-.03em}
 
 .mrow{display:flex;align-items:center;gap:12px;padding:5px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
 .mrow .mn{width:34px;font-size:10px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
@@ -267,7 +270,8 @@ button.lrow:active{transform:scale(.97)}
     </div>
   </header>
 
-  <div class="tabs">
+  <div class="tabs" data-m="month">
+    <span class="thumb"></span>
     <button class="tab on" data-mode="month">Mese</button>
     <button class="tab" data-mode="year">Anno</button>
   </div>
@@ -398,6 +402,7 @@ function counts(prefix){
 
 function render(){
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.mode===mode));
+  document.querySelector('.tabs').dataset.m=mode;
   const el=$('#title'), v=$('#view');
   v.classList.toggle('scroll',mode==='year');
   if(mode==='month'){
@@ -421,7 +426,7 @@ function legendHTML(c,tot,label,cp){
     const tk=key(now.getFullYear(),now.getMonth(),now.getDate()), today=data[tk];
     return total+`<div class="legend">${TYPES.map(t=>{
       const dim=today&&today!==t.id;
-      const inner=`<span class="nm">${t.desc||t.name}</span><span class="ct">${c[t.id]}</span>`;
+      const inner=`<span class="nm">${(t.desc||t.name).replace(' + ',' +<br>')}</span><span class="ct">${c[t.id]}</span>`;
       const cls=`lrow m${dim?' dim':''}`, st=`style="--c:${t.color}"`;
       return t.id!=='D'?`<button class="${cls}" ${st} data-s="${t.id}">${inner}</button>`:`<div class="${cls}" ${st}>${inner}</div>`;
     }).join('')}</div>`;
