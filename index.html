@@ -86,6 +86,10 @@ button.lrow:active{transform:scale(.97)}
 .lrow .sub{display:flex;align-items:center;justify-content:space-between;margin-top:5px}
 .lrow em{display:block;font-style:normal;color:var(--dim);font-size:9.5px;letter-spacing:.04em;white-space:nowrap}
 .lrow .go{width:12px;height:12px;stroke:var(--dim);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.lrow.m{display:flex;justify-content:space-between;align-items:flex-end;min-height:68px;padding:11px 13px;border:1px solid transparent;border-radius:14px;background:var(--c);color:#fff;transition:background .25s,border-color .25s}
+.lrow.m .nm{align-self:flex-start;font-size:11.5px;letter-spacing:.02em;white-space:nowrap}
+.lrow.m .ct{font-family:var(--dot);font-weight:400;font-size:24px;line-height:1}
+.lrow.m.dim{background:transparent;border-color:var(--line);color:var(--text)}
 .total{display:flex;justify-content:space-between;align-items:baseline;padding:14px 2px 0}
 .total span{font-size:10px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
 .total b{font-family:var(--dot);font-weight:800;font-size:34px;line-height:1}
@@ -270,10 +274,6 @@ button.lrow:active{transform:scale(.97)}
 
   <div class="nav">
     <div class="title" id="title"></div>
-    <div class="arrows">
-      <button class="iconbtn" id="prev" aria-label="Precedente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button class="iconbtn" id="next" aria-label="Successivo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    </div>
   </div>
 
   <main id="view"></main>
@@ -415,12 +415,23 @@ function render(){
 
 const ARROW='<svg class="go" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>';
 function legendHTML(c,tot,label,cp){
-  return `<div class="legend${cp?' cp':''}">${TYPES.map(t=>{
+  const total=`<div class="total${cp?' cp':''}"><span>${label}</span><b>${tot}</b></div>`;
+  if(!cp){
+    /* home: se oggi hai già un allenamento, resta colorata solo quella scheda: è quella da aprire */
+    const tk=key(now.getFullYear(),now.getMonth(),now.getDate()), today=data[tk];
+    return total+`<div class="legend">${TYPES.map(t=>{
+      const dim=today&&today!==t.id;
+      const inner=`<span class="nm">${t.desc||t.name}</span><span class="ct">${c[t.id]}</span>`;
+      const cls=`lrow m${dim?' dim':''}`, st=`style="--c:${t.color}"`;
+      return t.id!=='D'?`<button class="${cls}" ${st} data-s="${t.id}">${inner}</button>`:`<div class="${cls}" ${st}>${inner}</div>`;
+    }).join('')}</div>`;
+  }
+  return `<div class="legend cp">${TYPES.map(t=>{
     const inner=`<div class="top"><span class="sw" style="background:${t.color}"></span><span class="nm">${t.name}</span><span class="ct">${c[t.id]}</span></div>
       <div class="sub"><em>${t.desc||'&nbsp;'}</em>${t.id!=='D'?ARROW:''}</div>`;
-    return t.id!=='D'?`<button class="lrow${cp?' cp':''}" data-s="${t.id}">${inner}</button>`:`<div class="lrow${cp?' cp':''}">${inner}</div>`;
+    return t.id!=='D'?`<button class="lrow cp" data-s="${t.id}">${inner}</button>`:`<div class="lrow cp">${inner}</div>`;
   }).join('')}</div>
-    <div class="total${cp?' cp':''}"><span>${label}</span><b>${tot}</b></div>`;
+    ${total}`;
 }
 
 function monthHTML(){
@@ -484,8 +495,6 @@ function shift(n){
   }else view.y+=n;
   render();
 }
-$('#prev').onclick=()=>shift(-1);
-$('#next').onclick=()=>shift(1);
 $('#title').onclick=()=>{view={y:now.getFullYear(),m:now.getMonth()};render()};
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{mode=t.dataset.mode;render()});
 
