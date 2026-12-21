@@ -120,7 +120,7 @@ button.lrow:active{transform:scale(.97)}
 #scheda .in{padding-top:0}
 .sbar{display:flex;align-items:center;gap:12px;margin:0 -18px 4px;padding:calc(var(--sat) + 12px) 18px 18px;background:var(--bandc,#222);color:#fff;flex:none}
 .sbar .st{flex:1;min-width:0}
-.sbar h2{margin:0;font-family:var(--dot);font-weight:800;font-size:24px;letter-spacing:.05em;text-transform:uppercase;line-height:1}
+.sbar h2{margin:0;font-family:var(--dot);font-weight:800;font-size:22px;white-space:nowrap;letter-spacing:.05em;text-transform:uppercase;line-height:1}
 .sbar .sd{font-size:10px;letter-spacing:.14em;color:rgba(255,255,255,.82);text-transform:uppercase;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sbar .iconbtn{border-color:rgba(255,255,255,.55)}
 .sbar .iconbtn svg{stroke:#fff}
@@ -130,7 +130,13 @@ button.lrow:active{transform:scale(.97)}
 .srow:active{background:#0a0a0a}
 .srow .ck{width:22px;height:22px;border-radius:50%;border:1.5px solid #4a4a4a;flex:none;display:grid;place-items:center;margin-top:-1px;transition:background .12s,border-color .12s}
 .srow.done .ck{background:var(--c);border-color:var(--c)}
-.srow .tx{transition:opacity .12s}
+.srow .tx{flex:1;min-width:0;transition:opacity .12s}
+.srow{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.srow.drag{position:relative;z-index:3;background:#141414;box-shadow:0 6px 22px rgba(0,0,0,.7);margin:0 -18px;padding-left:18px;padding-right:18px;transition:none!important}
+.srow.sh{transition:transform .16s ease}
+.slist.dragging{overflow:hidden}
+.sacts.fix{padding:12px 0 6px;flex:none}
+#scheda .in.ed #sActs{display:none}
 .srow.done .tx{opacity:.38}
 .srow u{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .srow .rep{color:var(--dim);margin-left:10px;white-space:nowrap}
@@ -300,9 +306,10 @@ button.lrow:active{transform:scale(.97)}
   <div class="in">
     <div class="sbar">
       <button class="iconbtn" id="sBack" aria-label="Indietro"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="st"><h2 id="sTitle"></h2><div class="sd" id="sDesc"></div></div>
+      <div class="st"><h2 id="sTitle"></h2></div>
     </div>
     <div class="slist" id="sList"></div>
+    <div class="sacts fix" id="sActs"><button class="pill" data-a="edit">Matita</button><button class="pill main" data-a="reset">Gomma</button></div>
   </div>
 </div>
 
@@ -585,7 +592,7 @@ $('#daySheet').addEventListener('click',e=>{
 });
 
 /* ---------- scheda: apertura, spunte, azzera, modifica ---------- */
-let curS=null, editing=false;
+let curS=null, editing=false, dragging=false;
 function lineHTML(t){
   const m=t.match(/^(.*?)\s+(?:—|–|-)\s+(.*)$/);
   return m?`<u>${esc(m[1])}</u><span class="rep">${esc(m[2])}</span>`:`<u>${esc(t)}</u>`;
@@ -603,13 +610,13 @@ function renderScheda(){
   if(!curS)return;
   const t=byId[curS], items=schede[curS], list=$('#sList');
   const real=items.filter(x=>x.t.trim());
-  $('#sTitle').textContent=t.name;
-  $('#sDesc').textContent=t.desc;
+  $('#sTitle').textContent=t.desc||t.name;
+  $('#scheda .in').classList.toggle('ed',editing);
   $('#scheda').style.setProperty('--bandc',t.color);
   const top=list.scrollTop;
   list.classList.toggle('edit',editing);
   if(editing){
-    list.innerHTML=`<p class="hint">Una riga per esercizio, nel formato «Nome — serie × ripetizioni». Il nome viene sottolineato. Una riga vuota crea uno spazio. Puoi incollare un elenco copiato da Note. Per spostare un esercizio, taglialo e incollalo dove vuoi.</p>
+    list.innerHTML=`<p class="hint">Una riga per esercizio, nel formato «Nome — serie × ripetizioni». Il nome viene sottolineato. Una riga vuota crea uno spazio. Puoi incollare un elenco copiato da Note. Per cambiare l'ordine, tieni premuto un esercizio e trascinalo.</p>
       <textarea id="editor" spellcheck="false" autocapitalize="sentences"></textarea>
       <div class="sacts"><button class="pill" data-a="cancel">Annulla</button><button class="pill main" data-a="save">Salva</button></div>`;
     $('#editor').value=items.map(x=>x.t).join('\n');
@@ -617,15 +624,88 @@ function renderScheda(){
     const rows=items.map((x,i)=>x.t.trim()
       ?`<button class="srow ${x.d?'done':''}" data-i="${i}"><span class="ck" style="--c:${t.color}"></span><span class="tx">${lineHTML(x.t)}</span></button>`
       :'<div class="gap"></div>').join('');
-    list.innerHTML=(real.length?rows:'<div class="empty-s">Nessun esercizio.<br>Tocca «Matita» per aggiungerne.</div>')
-      +`<div class="sacts"><button class="pill" data-a="edit">Matita</button><button class="pill main" data-a="reset">Gomma</button></div>`;
+    list.innerHTML=(real.length?rows:'<div class="empty-s">Nessun esercizio.<br>Tocca «Matita» per aggiungerne.</div>');
     list.scrollTop=top;
   }
 }
 $('#sBack').onclick=closeScheda;
-$('#sList').addEventListener('click',e=>{
+let mvSup=false;
+/* pressione lunga + trascinamento: cambia l'ordine degli esercizi */
+let mlT=null,mlX=0,mlY=0,D=null;
+function dragStart(row,y){
+  const list=$('#sList');
+  const rows=[...list.querySelectorAll('.srow')];
+  const st=list.scrollTop, lr=list.getBoundingClientRect();
+  D={row,rows,idx:rows.indexOf(row),y0:y,y:y,st,lr,
+     c:rows.map(r=>{const b=r.getBoundingClientRect();return b.top+b.height/2+st}),
+     h:row.getBoundingClientRect().height,n:0,raf:0};
+  rows.forEach(r=>{if(r!==row)r.classList.add('sh')});
+  row.classList.add('drag');list.classList.add('dragging');dragging=true;mvSup=true;
+  try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}
+  dragTick();
+}
+function dragApply(){
+  const list=$('#sList'),d=D; if(!d)return;
+  const dy=d.y-d.y0+(list.scrollTop-d.st);
+  d.row.style.transform=`translateY(${dy}px)`;
+  const cc=d.c[d.idx]+dy; let n=0;
+  d.rows.forEach((r,k)=>{
+    if(k===d.idx)return;
+    let sh=0;
+    if(k>d.idx&&d.c[k]<cc){sh=-d.h;n++}
+    else if(k<d.idx&&d.c[k]>cc){sh=d.h;n--}
+    r.style.transform=sh?`translateY(${sh}px)`:'';
+  });
+  d.n=n;
+}
+function dragTick(){
+  const d=D; if(!d)return;
+  const list=$('#sList'),lr=d.lr; let v=0;
+  if(d.y<lr.top+60)v=-9; else if(d.y>lr.bottom-60)v=9;
+  if(v){const before=list.scrollTop;list.scrollTop+=v;if(list.scrollTop!==before)dragApply()}
+  d.raf=requestAnimationFrame(dragTick);
+}
+function dragEnd(){
+  const d=D; if(!d)return; D=null; cancelAnimationFrame(d.raf);
+  dragging=false; $('#sList').classList.remove('dragging');
+  const a=schede[curS];
+  const from=d.idx, to=Math.max(0,Math.min(d.rows.length-1,from+d.n));
+  if(to!==from){
+    const slots=[];a.forEach((x,k)=>{if(x.t.trim())slots.push(k)});
+    const items=slots.map(k=>a[k]);
+    const it=items.splice(from,1)[0]; items.splice(to,0,it);
+    slots.forEach((k,m)=>{a[k]=items[m]});
+    saveSchede();
+  }
+  renderScheda();
+  setTimeout(()=>{mvSup=false},350);
+}
+$('#sList').addEventListener('pointerdown',e=>{
+  const row=e.target.closest('.srow'); if(!row||editing||D)return;
+  mlX=e.clientX;mlY=e.clientY;clearTimeout(mlT);
+  mlT=setTimeout(()=>{mlT=null;dragStart(row,mlY)},380);
+});
+$('#sList').addEventListener('pointermove',e=>{
+  if(D){D.y=e.clientY;dragApply();return}
+  if(mlT&&(Math.abs(e.clientX-mlX)>8||Math.abs(e.clientY-mlY)>8)){clearTimeout(mlT);mlT=null}
+});
+['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,()=>{clearTimeout(mlT);mlT=null;dragEnd()}));
+$('#sList').addEventListener('pointerleave',()=>{clearTimeout(mlT);mlT=null});
+$('#sList').addEventListener('touchmove',e=>{if(D){e.preventDefault();D.y=e.touches[0].clientY;dragApply()}},{passive:false});
+$('#sList').addEventListener('contextmenu',e=>e.preventDefault());
+/* swipe verso destra: torna indietro */
+let bx=null,by=null;
+document.addEventListener('touchstart',e=>{bx=e.touches[0].clientX;by=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(bx===null||!schedaOpen()||editing||dragging)return;
+  const dx=e.changedTouches[0].clientX-bx, dy=e.changedTouches[0].clientY-by; bx=null;
+  if(dx>80&&dx>Math.abs(dy)*1.8)closeScheda();
+},{passive:true});
+const schedaClick=e=>{
+  if(mvSup){mvSup=false;return}
   const row=e.target.closest('.srow');
-  if(row){const it=schede[curS][+row.dataset.i]; it.d=!it.d; saveSchede(); renderScheda(); return}
+  if(row){
+    const it=schede[curS][+row.dataset.i]; it.d=!it.d; saveSchede(); renderScheda(); return}
   const b=e.target.closest('[data-a]'); if(!b)return;
   const a=b.dataset.a;
   if(a==='reset'){schede[curS].forEach(x=>x.d=false);saveSchede();renderScheda()}
@@ -636,7 +716,9 @@ $('#sList').addEventListener('click',e=>{
     schede[curS]=parseLines($('#editor').value).map(t=>{const arr=old[t];return {t,d:t&&arr&&arr.length?arr.shift():false}});
     saveSchede(); editing=false; renderScheda();
   }
-});
+};
+$('#sList').addEventListener('click',schedaClick);
+$('#sActs').addEventListener('click',schedaClick);
 
 /* ---------- backup ---------- */
 function updateWarn(){
