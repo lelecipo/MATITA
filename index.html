@@ -138,6 +138,7 @@ button.lrow:active{transform:scale(.97)}
 .sacts.fix{padding:12px 0 6px;flex:none}
 #scheda .in.ed #sActs{display:none}
 .srow.done .tx{opacity:.38}
+.srow.done u{text-decoration:none}
 .srow u{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .srow .rep{color:var(--dim);margin-left:10px;white-space:nowrap}
 .gap{height:22px}
@@ -218,44 +219,38 @@ button.lrow:active{transform:scale(.97)}
 .arow .bar i.w{background:#4a4a4a}
 
 /* ---------- statistiche: schede grafiche ---------- */
-.sc .big,.sc .bx b,.rec .m,.sc .gr .n,.sc .kn,.sc .ax{font-family:var(--num);font-weight:400;letter-spacing:-.03em}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-.pair .sc{margin:0;height:318px}
-.pair .tot{padding:18px 16px 14px;display:flex;flex-direction:column}.pair .tot .big{margin-top:auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;line-height:.76;letter-spacing:0;gap:6px}
-.pair .tot .big span{display:block}
-.pair .tot .big.d1{font-size:220px}.pair .tot .big.d2{font-size:146px}.pair .tot .big.d3{font-size:96px}.pair .tot .big.d4{font-size:70px}
-.pair .co{padding:18px 16px;display:flex;flex-direction:column}.pair .co .big{font-size:60px;color:#fff;line-height:.8;margin-top:12px}
-.pair .co .dots{margin-top:auto;grid-template-columns:repeat(10,1fr);gap:2px}
-.sc.med{padding:20px}.sc.med .hd{display:flex;justify-content:space-between;gap:8px}.sc.med .hd span{font-size:10px;color:var(--dim)}
-.sc.med .tr{position:relative;margin-top:46px;height:2px;background:#333}
-.sc.med .fl{position:absolute;left:0;top:-1px;height:4px;background:#ef2b2d;border-radius:2px}
-.sc.med .kn{position:absolute;top:-34px;transform:translateX(-50%);font-size:34px;line-height:1;white-space:nowrap}
-.sc.med .kn:after{content:'';position:absolute;left:50%;top:40px;width:2px;height:12px;background:#ef2b2d;margin-left:-1px}
-.sc.med .ax{display:flex;justify-content:space-between;margin-top:14px;font-size:11px;color:var(--dim)}
-
-.sc{border-radius:22px;margin-bottom:14px;position:relative;overflow:hidden;border:1px solid var(--line)}
-.sc .l{font-size:10px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
-.sc .big{line-height:.85}
-.sc.tot{background:#f2f2f2;color:#000;padding:20px 20px 22px;border-color:#f2f2f2}.sc.tot .l{color:#555}.sc.tot .big{font-size:110px;margin-top:16px}
-.sc.act{padding:20px 0 0}.sc.act .h{padding:0 20px;display:flex;gap:16px;align-items:flex-start}.sc.act .big{font-size:76px;color:#fff;flex:none}
-.sc.act .h p{margin:0;font-size:13px;line-height:1.35}.sc.act .h p+p{color:var(--dim);font-size:10px;margin-top:8px;line-height:1.5}
-.sc .dots{display:grid;grid-template-columns:repeat(20,1fr);margin-top:30px}.sc .dots i{aspect-ratio:1;border-radius:50%;background:#e6e6e6;display:block}.sc .dots i.on{background:#ef2b2d}
-.sc.pa{padding:20px}.sc .tm{display:flex;gap:4px;height:330px;margin-top:18px}.sc .tm .col{display:flex;flex-direction:column;gap:4px}
-.sc .bx{border-radius:12px;padding:14px;color:#fff;min-height:0;overflow:hidden}.sc .bx.dk{color:#000}
-.sc .bx b{display:block;font-size:30px;line-height:1}.sc .bx span{display:block;font-size:12px;margin-top:7px}
-.sc.gs{padding:20px}.sc .gr{display:flex;align-items:center;gap:12px;margin-top:8px}.sc .gr:first-of-type{margin-top:16px}
-.sc .gr .dn{width:30px;font-size:10px;letter-spacing:.12em;color:var(--dim)}
-.sc .gr .trk{flex:1;height:28px;position:relative;background-image:radial-gradient(#6a6a6a 1px,transparent 1.2px);background-size:4px 4px;border-radius:2px}
-.sc .gr .trk i{position:absolute;left:0;top:0;bottom:0;background:#f2f2f2;display:block}
-.sc .gr.best .trk i{background:#ef2b2d}.sc .gr .n{width:22px;text-align:right;font-size:16px}
-.rc .l{margin:0 2px 12px;font-size:10px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
-.rec{position:relative;height:400px;border-radius:18px;overflow:hidden;background:#ef2b2d;color:#fff;margin-bottom:14px}
-.rec .y{position:absolute;left:16px;top:16px;font-size:12px}.rec .m{position:absolute;right:16px;top:12px;font-size:70px;line-height:1}
-.rec .y2{position:absolute;left:16px;top:36px;font-size:12px;font-weight:700}
-.rec .sub{position:absolute;right:16px;top:96px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.85;text-align:right}
-.rec .w{position:absolute;left:0;bottom:0;width:60%;height:55%;background:#f2f2f2;color:#000;border-radius:0 18px 0 0}
-.rec .w .m{right:14px;top:10px;font-size:56px}.rec .w .sub{top:72px;right:14px}.rec .w .y2{top:36px}
-.stbody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:12px}
+.stbody{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding-bottom:4px}
+.sband{margin:6px 0 0;flex:none;background:#000}
+.sband svg{display:block;width:100%;height:auto;max-height:205px}
+.sarea{flex:1;min-height:0;position:relative;margin:8px -4px 0}
+.c{position:absolute;left:calc(var(--x)*1% + 4px);top:calc(var(--y)*1% + 4px);width:calc(var(--w)*1% - 8px);height:calc(var(--h)*1% - 8px);border-radius:18px;padding:12px;overflow:hidden;color:#fff;cursor:pointer;transition:left .38s cubic-bezier(.3,.8,.3,1),top .38s cubic-bezier(.3,.8,.3,1),width .38s cubic-bezier(.3,.8,.3,1),height .38s cubic-bezier(.3,.8,.3,1),opacity .25s}
+.c.open{left:4px;top:4px;width:calc(100% - 8px);height:calc(100% - 8px);z-index:5;padding:18px;cursor:default}
+.c.hid{opacity:0;pointer-events:none}
+.c.red{background:#ef2b2d}.c.gn{background:#1b9247}.c.wh{background:#f2f2f2;color:#000}.c.bl{background:#3b82f6}.c.dk{background:#111;border:1px solid #2a2a2a}
+.c .l{font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.85;position:relative;z-index:1}
+.c.open .l{font-size:10px}
+.c .full{display:none}.c.open .full{display:block;position:absolute;left:18px;right:18px;top:52px;bottom:18px;animation:fi .35s .12s both}.c.open .mini{display:none}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.c .x{display:none;position:absolute;right:16px;top:12px;font-size:20px;line-height:1;z-index:2}.c.open .x{display:block}
+.c .n{font-family:var(--num);font-weight:400;letter-spacing:-.03em;line-height:.9}
+.c .mini{position:absolute;left:12px;right:12px;top:30px;bottom:12px}
+.dg{display:grid;gap:1.5px}.dg i{aspect-ratio:1;border-radius:50%;background:rgba(0,0,0,.22);display:block}.dg i.on{background:#fff}
+.tmm,.tmf{display:flex;gap:3px;height:100%}.tmm .col,.tmf .col{display:flex;flex-direction:column;gap:3px}
+.tmm .bx,.tmf .bx{border-radius:7px;padding:5px 6px;color:#fff;min-height:0;overflow:hidden}
+.tmm .bx{font-size:10px;font-weight:700}.tmf{gap:5px}.tmf .col{gap:5px}.tmf .bx{border-radius:12px;padding:12px}
+.tmf .bx b{display:block;font-family:var(--num);font-weight:400;font-size:40px;line-height:1;letter-spacing:-.03em}.tmf .bx span{display:block;font-size:12px;margin-top:7px}.tmf .bx i{display:block;font-style:normal;font-size:10px;opacity:.8;margin-top:3px}
+.bx.dk{color:#000!important}
+.wdm{position:absolute;left:0;right:0;bottom:0;top:0;display:flex;gap:5px}
+.wdm div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:8px;gap:2px}
+.wdm em{font-style:normal;font-family:var(--num);font-size:12px;line-height:1}.wdm u{display:block;width:100%;background:#fff;border-radius:3px;text-decoration:none}
+.wdm .b u{background:#ef2b2d}
+.gr{display:flex;align-items:center;gap:10px;height:14.28%;font-size:10px}.gr .dn{width:26px;letter-spacing:.1em}
+.gr .trk{flex:1;height:60%;background-image:radial-gradient(rgba(255,255,255,.4) 1px,transparent 1.2px);background-size:4px 4px}.gr .trk i{display:block;height:100%;background:#fff}.gr.b .trk i{background:#ef2b2d}
+.gr .nn{font-family:var(--num);font-size:22px;width:26px;text-align:right}
+.cmp{position:absolute;left:12px;right:12px;bottom:12px;height:2px;background:rgba(0,0,0,.25)}.cmp i{display:block;height:4px;margin-top:-1px;background:#ef2b2d;border-radius:2px}
+.chart{position:absolute;inset:0}.chart svg{width:100%;height:100%;display:block}
+.lgd{display:flex;gap:14px;font-size:10px;margin-bottom:8px}.lgd b{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.empty-s{padding:26px 0}
 
 /* ---------- avviso backup ---------- */
 #bk{display:none;position:fixed;inset:0;z-index:30;background:var(--accent);color:#fff;flex-direction:column;padding:calc(var(--sat) + 20px) 24px calc(var(--sab) + 18px)}
@@ -776,6 +771,25 @@ $('#bkYes').onclick=async()=>{ if(await doExport()){$('#bk').classList.remove('o
 window.addEventListener('resize',fitBk);
 
 /* ---------- statistiche ---------- */
+const SEG={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abcdfg'};
+const SBX={a:[0,0,7,2],b:[5,0,2,6],c:[5,5,2,6],d:[0,9,7,2],e:[0,5,2,6],f:[0,0,2,6],g:[0,4,7,2]};
+/* tabellone a puntini: numero sempre al centro */
+function bandSVG(n){
+  const C=36,R=15,s=String(n),W=s.length*7+(s.length-1)*2,x0=Math.floor((C-W)/2),y0=2,lit=new Set();
+  [...s].forEach((ch,k)=>{const ox=x0+k*9;[...SEG[ch]].forEach(g=>{const [x,y,w,h]=SBX[g];for(let a=0;a<w;a++)for(let b=0;b<h;b++)lit.add((ox+x+a)+','+(y0+y+b))})});
+  const p=390/C;let h='';
+  for(let r=0;r<R;r++)for(let c=0;c<C;c++)h+=`<circle cx="${((c+.5)*p).toFixed(1)}" cy="${((r+.5)*p+3).toFixed(1)}" r="${(p*.37).toFixed(1)}" fill="${lit.has(c+','+r)?'#ff3b1d':'#232736'}"/>`;
+  return `<svg viewBox="0 0 390 ${(R*p+6).toFixed(0)}" preserveAspectRatio="xMidYMid meet">${h}</svg>`;
+}
+/* area morbida: valori -> percorso */
+function smooth(v,W,H,mx){
+  const n=v.length,pts=v.map((y,i)=>[n>1?i*W/(n-1):W/2,H-y/mx*H*.92]);
+  let d=`M0,${H} L${pts[0][0]},${pts[0][1]}`;
+  for(let i=0;i<n-1;i++){const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(n-1,i+2)];
+    const c1=[p1[0]+(p2[0]-p0[0])/6,Math.min(H,p1[1]+(p2[1]-p0[1])/6)],c2=[p2[0]-(p3[0]-p1[0])/6,Math.min(H,p2[1]-(p3[1]-p1[1])/6)];
+    d+=` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`}
+  return d+` L${W},${H} Z`;
+}
 function statsHTML(){
   const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   const todayK=key(today.getFullYear(),today.getMonth(),today.getDate());
@@ -788,12 +802,13 @@ function statsHTML(){
   const avg=(ks.length/Math.max(1,span/7)).toFixed(1).replace('.',',');
   let offN=0; for(const k in spenti){ if(!data[k]&&k>=ks[0]&&k<=todayK) offN++ }
   const denom=span-offN, act=denom>0?Math.round(ks.length/denom*100):0;
-  /* mese e settimana migliori (a parità vince il più recente) */
   const mc={}, wc={}, wd=[0,0,0,0,0,0,0], tc=Object.fromEntries(TYPES.map(t=>[t.id,0]));
+  const mondayOf=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));
+  const wg={}, wk2={};  /* per settimana: palestra / calcio */
   for(const k of ks){
     mc[k.slice(0,7)]=(mc[k.slice(0,7)]||0)+1;
-    const d=P(k), dow=(d.getDay()+6)%7, mon=new Date(d.getFullYear(),d.getMonth(),d.getDate()-dow);
-    const wk=key(mon.getFullYear(),mon.getMonth(),mon.getDate()); wc[wk]=(wc[wk]||0)+1;
+    const d=P(k), dow=(d.getDay()+6)%7, mon=mondayOf(d), wk=key(mon.getFullYear(),mon.getMonth(),mon.getDate()); wc[wk]=(wc[wk]||0)+1;
+    if(data[k]==='D')wk2[wk]=(wk2[wk]||0)+1; else wg[wk]=(wg[wk]||0)+1;
     wd[dow]++; tc[data[k]]++;
   }
   let bm=null,bmn=0; Object.keys(mc).sort().forEach(k=>{if(mc[k]>=bmn){bm=k;bmn=mc[k]}});
@@ -801,26 +816,48 @@ function statsHTML(){
   const [by,bmo]=bm.split('-').map(Number);
   const w0=P(bw), w1=new Date(w0.getFullYear(),w0.getMonth(),w0.getDate()+6);
   const f=d=>`${d.getDate()} ${MESI3[d.getMonth()]}`;
-  const rng=(w0.getMonth()===w1.getMonth()?`${w0.getDate()}–${w1.getDate()} ${MESI3[w1.getMonth()]}`:`${f(w0)} – ${f(w1)}`).toLowerCase();
-  const tot=ks.length, tmax=Math.max(...TYPES.map(t=>tc[t.id])), wmax=Math.max(...wd);
-  const RED='#ef2b2d';
-  const dots=Array.from({length:100},(_,i)=>`<i class="${i<act?'on':''}"></i>`).join('');
-  /* blocchi per attività: due colonne con somme il più possibile uguali, aree proporzionali */
+  const rng=(w0.getMonth()===w1.getMonth()?`${w0.getDate()}–${w1.getDate()} ${MESI3[w1.getMonth()]}`:`${f(w0)} – ${f(w1)}`).toUpperCase();
+  const tot=ks.length, wmax=Math.max(...wd);
+  const curMon=mondayOf(today); const thisW=wc[key(curMon.getFullYear(),curMon.getMonth(),curMon.getDate())]||0;
+  /* serie settimanale dall'inizio */
+  const g=[],c=[],lab=[]; for(let m=mondayOf(first);m<=today;m=new Date(m.getFullYear(),m.getMonth(),m.getDate()+7)){const kk=key(m.getFullYear(),m.getMonth(),m.getDate());g.push(wg[kk]||0);c.push(wk2[kk]||0);lab.push(new Date(m))}
+  if(g.length<2){g.unshift(0);c.unshift(0);lab.unshift(lab[0])}
+  const cmx=Math.max(3,...g,...c);
+  const chart=(big)=>{const W=300,H=big?220:100;return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${smooth(g,W,H,cmx)}" fill="#ef2b2d"/><path d="${smooth(c,W,H,cmx)}" fill="#74c476"/></svg>`};
+  const months=[];lab.forEach((d,i)=>{if(d.getDate()<=7&&(i>0||lab.length<3)||i===0)months.push(`<span style="position:absolute;left:${lab.length>1?i/(lab.length-1)*100:0}%;font-size:9px;transform:translateX(${i===0?0:-50}%)">${MESI3[d.getMonth()]}</span>`)});
+  /* attività: due colonne con somme simili, aree proporzionali */
   const items=TYPES.filter(t=>tc[t.id]>0).sort((x,y)=>tc[y.id]-tc[x.id]);
   const cols=[[],[]], sums=[0,0];
-  items.forEach(t=>{const c=sums[0]<=sums[1]?0:1;cols[c].push(t);sums[c]+=tc[t.id]});
-  const cell=t=>`<div class="bx ${t.ink==='#000'||t.ink==='#000000'||t.ink==='black'?'dk':''}" style="background:${t.color};flex:${tc[t.id]}"><b>${Math.round(tc[t.id]/tot*100)}%</b><span>${t.name}</span></div>`;
-  const tm=cols.map((c,i)=>c.length?`<div class="col" style="flex:${sums[i]}">${c.map(cell).join('')}</div>`:'').join('');
-  const avgN=ks.length/Math.max(1,span/7), avgP=Math.min(100,avgN/7*100);
-  return `<div class="pair"><div class="sc tot"><div class="l">Allenamenti totali</div><div class="big d${Math.min(4,String(tot).length)}">${String(tot).split('').map(c=>`<span>${c}</span>`).join('')}</div></div>
-  <div class="sc co"><div class="l">Costanza</div><div class="big">${act}%</div><div class="dots">${dots}</div></div></div>
-  <div class="sc med"><div class="hd"><div class="l">Media a settimana</div><span>allenamenti / sett.</span></div><div class="tr"><div class="fl" style="width:${avgP}%"></div><div class="kn" style="left:${avgP}%">${avg}</div></div><div class="ax"><span>0</span><span>7</span></div></div>
-  <div class="sc pa"><div class="l">Per attività</div><div class="tm">${tm}</div></div>
-  <div class="sc gs"><div class="l">Giorno della settimana</div>${GIORNI.map((g,i)=>`<div class="gr ${wd[i]===wmax&&wmax>0?'best':''}"><span class="dn">${g}</span><div class="trk"><i style="width:${wmax?wd[i]/wmax*100:0}%"></i></div><span class="n">${wd[i]}</span></div>`).join('')}</div>
-  <div class="rc"><div class="l">Record</div><div class="rec"><span class="y">Mese migliore</span><span class="y2">${MESI[bmo-1].toLowerCase()} ${by}</span><span class="m">${bmn}</span><span class="sub">allenamenti</span><div class="w"><span class="y">Settimana migliore</span><span class="y2">${rng}</span><span class="m">${bwn}</span><span class="sub">allenamenti</span></div></div></div>`;
+  items.forEach(t=>{const k=sums[0]<=sums[1]?0:1;cols[k].push(t);sums[k]+=tc[t.id]});
+  const cell=(t,full)=>`<div class="bx${t.id==='D'?' dk':''}" style="background:${t.color};flex:${tc[t.id]}">${full?`<b>${Math.round(tc[t.id]/tot*100)}%</b><span>${t.desc||t.name}</span><i>${tc[t.id]} allenamenti</i>`:Math.round(tc[t.id]/tot*100)+'%'}</div>`;
+  const tm=full=>cols.map((cc,i)=>cc.length?`<div class="col" style="flex:${sums[i]}">${cc.map(t=>cell(t,full)).join('')}</div>`:'').join('');
+  const avgP=Math.min(100,ks.length/Math.max(1,span/7)/7*100);
+  const dots=(n,cols_,gap)=>`<div class="dg" style="grid-template-columns:repeat(${cols_},1fr);gap:${gap}px">${Array.from({length:100},(_,i)=>`<i class="${i<act?'on':''}"></i>`).join('')}</div>`;
+  const best=wd.indexOf(wmax);
+  const card=(k,cls,x,y,w,h,l,mini,full)=>`<div class="c ${cls}" data-k="${k}" style="--x:${x};--y:${y};--w:${w};--h:${h}"><div class="l">${l}</div><span class="x">✕</span><div class="mini">${mini}</div><div class="full">${full}</div></div>`;
+  const html=
+   card('co','red',0,0,54,32,'Costanza',`<div class="n" style="font-size:46px">${act}%</div><div style="position:absolute;left:0;right:0;bottom:0">${dots(act,20,1.5)}</div>`,
+     `<div class="n" style="font-size:110px">${act}%</div><div style="margin-top:14px;font-size:11px;line-height:1.5">${tot} giorni di allenamento<br>su ${denom} giorni utili</div><div style="position:absolute;left:0;right:0;bottom:0;max-width:360px">${dots(act,10,4)}</div>`)+
+   card('me','wh',54,0,46,25,'Media a settimana',`<div class="n" style="font-size:34px;color:#000">${avg}</div><div class="cmp"><i style="width:${avgP}%"></i></div>`,
+     `<div class="n" style="font-size:110px;color:#000">${avg}</div><div style="margin-top:14px;font-size:11px;line-height:1.5;color:#000">allenamenti a settimana<br>questa settimana: ${thisW}</div><div style="position:absolute;left:0;right:0;bottom:40px;height:3px;background:#ccc"><i style="display:block;width:${avgP}%;height:5px;margin-top:-1px;background:#ef2b2d;border-radius:3px"></i></div><div style="position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:space-between;font-size:11px;color:#000"><span>0</span><span>7</span></div>`)+
+   card('gi','bl',54,25,46,33,'Giorno',`<div class="wdm">${wd.map((v,i)=>`<div class="${i===best&&wmax>0?'b':''}"><em>${v}</em><u style="height:${wmax?v/wmax*58:0}%;min-height:3px"></u>${GIORNI[i][0]}</div>`).join('')}</div>`,
+     `${GIORNI.map((gg,i)=>`<div class="gr ${i===best&&wmax>0?'b':''}"><span class="dn">${gg}</span><div class="trk"><i style="width:${wmax?wd[i]/wmax*100:0}%"></i></div><span class="nn">${wd[i]}</span></div>`).join('')}`)+
+   card('pa','dk',0,32,54,36,'Per attività',`<div class="tmm">${tm(false)}</div>`,`<div class="tmf">${tm(true)}</div>`)+
+   card('rc','gn',54,58,46,42,'Record',`<div class="n" style="font-size:42px">${bmn}</div><div style="font-size:8px;margin-top:5px;letter-spacing:.06em">${MESI[bmo-1].toUpperCase()} ${by}</div><div class="n" style="position:absolute;left:0;bottom:14px;font-size:28px">${bwn}</div><div style="position:absolute;left:0;bottom:0;font-size:8px;letter-spacing:.06em">SETT. ${rng}</div>`,
+     `<div style="font-size:10px;letter-spacing:.16em">MESE MIGLIORE</div><div class="n" style="font-size:96px;margin-top:10px">${bmn}</div><div style="font-size:12px;margin-top:8px">${MESI[bmo-1]} ${by}</div><div style="font-size:10px;letter-spacing:.16em;margin-top:34px">SETTIMANA MIGLIORE</div><div class="n" style="font-size:96px;margin-top:10px">${bwn}</div><div style="font-size:12px;margin-top:8px">${rng.toLowerCase()}</div>`)
+   +
+   card('an','dk',0,68,54,32,'Andamento',`<div class="chart" style="left:0;right:0;top:28px;bottom:0">${chart(false)}</div>`,
+     `<div class="lgd"><span><b style="background:#ef2b2d"></b>Palestra</span><span><b style="background:#74c476"></b>Calcio</span></div><div class="chart" style="left:0;right:0;top:28px;bottom:26px">${chart(true)}</div><div style="position:absolute;left:0;right:0;bottom:0;height:16px;color:#888">${months.join('')}</div><div style="position:absolute;right:0;top:34px;font-size:9px;color:#888">max ${cmx}</div>`);
+  return `<div class="sband">${bandSVG(tot)}</div><div class="sarea" id="sArea">${html}</div>`;
 }
+function stClose(){const a=$('#sArea');if(!a)return false;const o=a.querySelector('.c.open');if(!o)return false;o.classList.remove('open');a.querySelectorAll('.c').forEach(x=>x.classList.remove('hid'));return true}
+$('#stBody').addEventListener('click',e=>{
+  const c=e.target.closest('.c'); if(!c)return;
+  if(c.classList.contains('open')){stClose();return}
+  c.classList.add('open'); $('#sArea').querySelectorAll('.c').forEach(x=>{if(x!==c)x.classList.add('hid')});
+});
 $('#btnStats').onclick=()=>{$('#stBody').innerHTML=statsHTML();$('#stBody').scrollTop=0;$('#stats').classList.add('on')};
-$('#stBack').onclick=()=>$('#stats').classList.remove('on');
+$('#stBack').onclick=()=>{if(!stClose())$('#stats').classList.remove('on')};
 $('#btnImport').onclick=()=>$('#file').click();
 $('#file').onchange=async e=>{
   const f=e.target.files[0]; if(!f)return;
