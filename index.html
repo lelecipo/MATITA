@@ -137,7 +137,23 @@ button.lrow:active{transform:scale(.97)}
 .srow.sh{transition:transform .16s ease}
 .slist.dragging{overflow:hidden}
 .sacts.fix{padding:12px 0 6px;flex:none}
-#scheda .in.ed #sActs{display:none}
+#scheda .in.ed .sbot{display:none}
+.sbot{position:relative;flex:none;padding-bottom:calc(var(--sab)*.5 + 2px)}
+.sbot .sacts.fix{padding:12px 0 8px}
+.rst{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:48px;border:1px solid #3a3a3a;border-radius:999px;color:#fff;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:transparent}
+.rst b{font-family:var(--num);font-weight:400;font-size:20px;letter-spacing:-.02em}
+.bi{position:relative;display:inline-block;width:20px;height:20px;flex:none;--c:#fff}.bi i{position:absolute;inset:0;border-radius:50%;background:var(--c)}
+.bi .b1{clip-path:inset(0 0 52% 0)}.bi .b2{filter:blur(2.2px);opacity:.75;clip-path:inset(48% -4px -4px -4px)}
+.rstbig{position:absolute;left:0;right:0;top:-18px;bottom:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:0;background:#000;border:1px solid var(--rc,#fff);border-radius:34px;z-index:5;touch-action:none;-webkit-user-select:none;user-select:none}
+.rstbig.on{display:flex}.rstbig b{font-family:var(--num);font-weight:400;font-size:64px;line-height:1;letter-spacing:-.03em;margin:2px 0}.rstbig .ch{color:#777;font-size:18px;line-height:1}.rstbig small{font-size:8.5px;letter-spacing:.16em;color:#777;margin-top:4px}
+#rest{position:fixed;inset:0;z-index:9999;background:#000;touch-action:none;-webkit-user-select:none;user-select:none;animation:rfi .35s both}
+@keyframes rfi{from{opacity:0}to{opacity:1}}
+#rest.out{animation:rfo .6s both}@keyframes rfo{to{opacity:0}}
+#rest .rb{position:absolute;left:50%;top:50%;width:var(--D);height:var(--D);margin:calc(var(--D)/-2) 0 0 calc(var(--D)/-2);border-radius:50%;background:var(--c)}
+#rest .rb2{filter:blur(calc(var(--D)*.085));opacity:.8;transform:scale(.96)}
+#rest .rln{position:absolute;left:8px;right:8px;height:1px;background:rgba(255,255,255,.55);transition:opacity .3s}
+#rest .rt{position:absolute;left:0;right:0;bottom:calc(var(--sab) + 40px);text-align:center;font-family:var(--dot);font-size:13px;letter-spacing:.2em;color:#666}
+#rest.done .rb1{animation:rpop 1s ease-out both}@keyframes rpop{0%{transform:scale(1);filter:brightness(1)}35%{transform:scale(1.06);filter:brightness(1.35)}100%{transform:scale(1);filter:brightness(1)}}
 .srow.done .tx{opacity:.38}
 .srow.done u{text-decoration:none}
 .srow u{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
@@ -315,7 +331,9 @@ button.lrow:active{transform:scale(.97)}
       <div class="st"><h2 id="sTitle"></h2></div>
     </div>
     <div class="slist" id="sList"></div>
-    <div class="sacts fix" id="sActs"><button class="pill" data-a="edit">Matita</button><button class="pill main" data-a="reset">Gomma</button></div>
+    <div class="sbot" id="sBot"><div class="sacts fix" id="sActs"><button class="pill" data-a="edit">Matita</button><button class="pill main" data-a="reset">Gomma</button></div>
+    <button class="rst" id="rst" aria-label="Timer di recupero"><span class="bi"><i class="b1"></i><i class="b2"></i></span><b id="rstT">1:00</b></button>
+    <div class="rstbig" id="rstBig"><span class="ch">⌃</span><b id="rstBT">1:00</b><span class="ch">⌄</span><small>TRASCINA SU / GIÙ · 10 S</small></div></div>
   </div>
 </div>
 
@@ -618,6 +636,7 @@ function renderScheda(){
   const real=items.filter(x=>x.t.trim());
   $('#sTitle').textContent=t.desc||t.name;
   $('#scheda .in').classList.toggle('ed',editing);
+  restUI();
   $('#scheda').style.setProperty('--bandc',t.color);
   const top=list.scrollTop;
   list.classList.toggle('edit',editing);
@@ -636,6 +655,60 @@ function renderScheda(){
 }
 $('#sBack').onclick=closeScheda;
 let mvSup=false;
+
+/* ===== timer di recupero ===== */
+const RKEY='matita-rest-v1';
+let restSec=60;try{const v=parseInt(localStorage.getItem(RKEY),10);if(v>=10&&v<=300)restSec=v}catch(_){}
+const fmtT=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+function restUI(){const c=(TYPES.find(t=>t.id===curS)||{}).color||'#fff';$('#rst .bi').style.setProperty('--c',c);$('#rstBig').style.setProperty('--rc',c);$('#rstT').textContent=fmtT(restSec);$('#rstBT').textContent=fmtT(restSec)}
+function startRest(){
+  const col=(TYPES.find(t=>t.id===curS)||{}).color||'#fff',tot=restSec*1000,t0=Date.now();
+  const D=Math.min(260,Math.round(innerWidth*.66));
+  const o=document.createElement('div');o.id='rest';o.style.setProperty('--D',D+'px');o.style.setProperty('--c',col);
+  o.innerHTML='<div class="rb rb2"></div><div class="rb rb1"></div><div class="rln"></div><div class="rt"></div>';
+  document.body.appendChild(o);
+  const b2=o.querySelector('.rb2'),b1=o.querySelector('.rb1'),ln=o.querySelector('.rln'),rt=o.querySelector('.rt');
+  let lock=null,raf=0,fin=false;
+  try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{lock=l;if(fin)l.release()}).catch(()=>{})}catch(_){}
+  ['touchstart','touchmove','touchend','pointerdown'].forEach(ev=>o.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
+  const frame=()=>{
+    const el=Date.now()-t0,p=Math.min(1,el/tot),ly=D*p;
+    b1.style.clipPath=`inset(-60px -60px ${(D-ly).toFixed(1)}px -60px)`;
+    b2.style.clipPath=`inset(${ly.toFixed(1)}px -80px -80px -80px)`;
+    ln.style.top=`calc(50% - ${D/2}px + ${ly.toFixed(1)}px)`;
+    rt.textContent=fmtT(Math.max(0,Math.ceil((tot-el)/1000)));
+    if(p>=1){finish();return}
+    raf=requestAnimationFrame(frame);
+  };
+  const finish=()=>{
+    fin=true;cancelAnimationFrame(raf);ln.style.opacity=0;o.classList.add('done');b2.style.opacity=0;
+    try{lock&&lock.release()}catch(_){}
+    setTimeout(()=>{o.classList.add('out');setTimeout(()=>o.remove(),600)},1300);
+  };
+  frame();
+}
+(function(){
+  const r=$('#rst'),big=$('#rstBig');let tm=null,isBig=false,y0=0,v0=0,pid=null;
+  r.addEventListener('contextmenu',e=>e.preventDefault());
+  r.addEventListener('pointerdown',e=>{
+    y0=e.clientY;v0=restSec;pid=e.pointerId;isBig=false;clearTimeout(tm);
+    try{r.setPointerCapture(pid)}catch(_){}
+    tm=setTimeout(()=>{tm=null;isBig=true;restUI();big.classList.add('on')},450);
+  });
+  r.addEventListener('pointermove',e=>{
+    if(!isBig){if(tm&&Math.abs(e.clientY-y0)>14){/* spostamento prima del tempo: non e' un tocco */}return}
+    const st=Math.round((y0-e.clientY)/20);
+    const v=Math.max(10,Math.min(300,v0+st*10));
+    if(v!==restSec){restSec=v;$('#rstBT').textContent=fmtT(v)}
+  });
+  const end=e=>{
+    const was=isBig,pend=tm!==null;clearTimeout(tm);tm=null;
+    if(was){isBig=false;big.classList.remove('on');try{localStorage.setItem(RKEY,String(restSec))}catch(_){}restUI();return}
+    if(pend&&e.type==='pointerup'){startRest()}
+  };
+  r.addEventListener('pointerup',end);r.addEventListener('pointercancel',end);
+})();
+
 /* pressione lunga + trascinamento: cambia l'ordine degli esercizi */
 let mlT=null,mlX=0,mlY=0,D=null;
 function dragStart(row,y){
@@ -704,6 +777,7 @@ let bx=null,by=null;
 document.addEventListener('touchstart',e=>{bx=e.touches[0].clientX;by=e.touches[0].clientY},{passive:true});
 document.addEventListener('touchend',e=>{
   const stOn=$('#stats').classList.contains('on');
+  if(document.getElementById('rest'))return;
   if(bx===null||!(schedaOpen()||stOn)||editing||dragging)return;
   const dx=e.changedTouches[0].clientX-bx, dy=e.changedTouches[0].clientY-by; bx=null;
   if(dx>80&&dx>Math.abs(dy)*1.8){ if(schedaOpen())closeScheda(); else if(!stClose())$('#stats').classList.remove('on') }
